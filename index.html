@@ -135,9 +135,35 @@
                 </div>
             </div>
 
-            <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+            <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 mb-5 leading-relaxed">
                 Conçu par et pour les enseignants du maternel en FWB. Finies les heures interminables le soir ou le week-end : centralisez la gestion de votre classe au creux de votre main avec le <b>meilleur des assistants</b>.
             </p>
+
+            <!-- ENCART DÉMO GRATUITE EN ÉCOLE -->
+            <div class="bg-amber-50/95 border-2 border-amber-300 text-slate-900 p-4 rounded-2xl shadow-sm mb-6 text-left">
+                <p class="text-xs sm:text-sm font-black text-indigo-950 mb-1">
+                    Enseignant·e, direction : une démo dans mon école ?
+                </p>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    Laetitia, institutrice et conceptrice, vient personnellement <em>dans votre école</em> présenter Journal GenIA-L à votre équipe de maternelle. <strong>Gratuit et sans engagement.</strong> Écrivez-nous à
+                    <a href="mailto:support@journalgenial.be?subject=Demande%20de%20d%C3%A9mo%20dans%20mon%20%C3%A9cole" class="font-extrabold text-indigo-700 underline hover:text-indigo-900">support@journalgenial.be</a>
+                    <button
+                        type="button"
+                        id="copyDemoEmailBtn"
+                        onclick="copyDemoEmail()"
+                        aria-label="Copier l'adresse email support@journalgenial.be"
+                        title="Copier l'adresse email"
+                        class="inline-flex items-center gap-1 align-middle ml-1 px-2 py-0.5 rounded-lg bg-white border border-amber-300 text-indigo-950 hover:bg-amber-100 transition text-[11px] font-bold cursor-pointer"
+                    >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5" aria-hidden="true">
+                            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        <span id="copyDemoEmailLabel">Copier</span>
+                    </button>
+                    avec vos préférences de jour et d'heure pour convenir d'une date.
+                </p>
+            </div>
 
             <!-- Boutons d'action principaux -->
             <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-8">
@@ -365,6 +391,43 @@
         thumb.appendChild(thumbImg);
         thumbnailContainer.appendChild(thumb);
     });
+
+    function copyDemoEmail() {
+        const email = 'support@journalgenial.be';
+        const label = document.getElementById('copyDemoEmailLabel');
+        const btn = document.getElementById('copyDemoEmailBtn');
+
+        const setCopiedFeedback = () => {
+            if (!label || !btn) return;
+            label.textContent = 'Copié !';
+            btn.classList.add('bg-emerald-100', 'border-emerald-400', 'text-emerald-900');
+            setTimeout(() => {
+                label.textContent = 'Copier';
+                btn.classList.remove('bg-emerald-100', 'border-emerald-400', 'text-emerald-900');
+            }, 2200);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(setCopiedFeedback).catch(() => fallbackCopy(email, setCopiedFeedback));
+        } else {
+            fallbackCopy(email, setCopiedFeedback);
+        }
+    }
+
+    function fallbackCopy(text, onDone) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+            document.execCommand('copy');
+            onDone();
+        } catch (_) {}
+        document.body.removeChild(textarea);
+    }
 </script>
 
 <!-- SECTION AVANT / APRÈS (MODE MIRACLE) -->
